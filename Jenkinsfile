@@ -12,9 +12,7 @@ pipeline {
 
     stage('Build Docker Image') {
       steps {
-        sh '''
-          docker build -t react-app:latest .
-        '''
+        sh 'docker build -t react-app:latest .'
       }
     }
   }
