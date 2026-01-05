@@ -10,15 +10,17 @@ pipeline {
       }
     }
 
-    stage('Install Dependencies') {
-      steps {
-        sh 'npm install'
+    stage('Build React App inside Node') {
+      agent {
+        docker {
+          image 'node:18-alpine'
+        }
       }
-    }
-
-    stage('Build React App') {
       steps {
-        sh 'npm run build'
+        sh '''
+          npm install
+          npm run build
+        '''
       }
     }
 
